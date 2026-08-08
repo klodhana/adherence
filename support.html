@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<!--
+  The Support URL App Store Connect requires, and the contact route the in-app
+  copy points at: data/legal.js's two Contact sections both say questions "can
+  be sent through the support link on the app's App Store listing", which is
+  this page. Until it is live those two sentences point at nothing — that
+  circularity is the reason this site exists at all.
+
+  ⚠ Every answer below is a claim about the code. Verified when written
+  (2026-08-08):
+    · TRIAL_DAYS = 7, anchored on the first logged plate (utils/entitlements.js)
+    · refreshEntitlements() runs on launch and on every foreground, so a
+      reinstall or a promo code unlocks without anyone hunting for Restore;
+      Restore exists on the paywall for the case it doesn't
+    · Profile → Your log → Backup exports/imports the whole log as a file
+    · Logs' rows swipe to Remove — the ONLY deletion control, since Profile's
+      "Delete log" row was removed 2026-08-08
+    · the log is the only thing persisted, and no photo is ever written to it
+  If any of that changes, this file is part of the change.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support — Adherence</title>
+<meta name="description" content="Help with Adherence for iPhone — the trial, purchases, backups, and how to get in touch.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow"><a href="index.html">Adherence</a></p>
+      <h1>Support<span>How to get help</span></h1>
+    </header>
+
+    <main>
+      <p class="lead">
+        Adherence keeps everything on your phone, which answers a lot of
+        questions before they are asked — and makes a few others worth writing
+        down. If what you need isn’t here, the form at the bottom reaches the
+        developer directly.
+      </p>
+
+      <section>
+        <h2>The free trial</h2>
+        <p>
+          The trial runs for seven days and starts when you log your first
+          plate, not when you install the app. Everything before that — the
+          camera, confirming a dish, describing your own, the receipt showing
+          what a plate moved — works without the clock running, so an empty app
+          is never locked.
+        </p>
+        <p>
+          Nothing is charged during the trial and Apple will not ask you to
+          approve anything to start it. When it ends, the app asks once whether
+          you want to keep it: a single purchase, not a subscription.
+        </p>
+      </section>
+
+      <section>
+        <h2>I bought it and it’s asking me to buy again</h2>
+        <p>
+          Open the app and give it a moment — it re-checks what you own with the
+          App Store every time it comes to the front, so a new phone, a
+          reinstall or a redeemed code usually unlocks itself with nothing to
+          tap. If the purchase screen is still up, tap Restore at the foot of
+          it. That asks the App Store directly, using the same Apple ID that
+          bought it.
+        </p>
+        <p>
+          If it still doesn’t unlock, check that you are signed in with the
+          Apple ID that made the purchase, then write below and say roughly when
+          you bought it.
+        </p>
+      </section>
+
+      <section>
+        <h2>Moving to a new phone, or keeping a copy</h2>
+        <p>
+          Your log lives on this phone and nowhere else, so deleting the app
+          deletes it and no one can send you a copy. Profile → Your log → Backup
+          exports the whole thing as a file you can keep in Files, iCloud Drive
+          or anywhere else, and imports it back on another phone. The file
+          carries your plates and your settings; it deliberately carries no
+          trial clock and no purchase, so it cannot be passed around as a fresh
+          trial.
+        </p>
+      </section>
+
+      <section>
+        <h2>I logged the wrong dish</h2>
+        <p>
+          Open Logs and swipe the row, then Remove. Plates come off one at a
+          time, which is the way a mistake is usually made. There is no
+          erase-everything button: deleting the app is what removes the lot, and
+          it removes it permanently.
+        </p>
+      </section>
+
+      <section>
+        <h2>The score went down and I ate well</h2>
+        <p>
+          That is the app being honest rather than broken. The days you have
+          logged stand in for the days you haven’t, so a day you have only
+          partly logged reads as a light day and pulls the week down with it.
+          Finish logging the day and it settles. Home’s “How this is scored”
+          page shows the arithmetic with worked examples.
+        </p>
+      </section>
+
+      <section>
+        <h2>A dish is missing, or scored oddly</h2>
+        <p>
+          The app recognises a fixed catalog of dishes, and when none of them
+          fit, <em>Not found? Add yours</em> lets you name the dish and its
+          ingredients — it is scored from what you type and nothing else. If a
+          dish you eat often is missing, or a score looks wrong, say which dish
+          below and it will be looked at.
+        </p>
+      </section>
+
+      <section>
+        <h2>Privacy</h2>
+        <p>
+          Nothing you log leaves your phone. The full policy is on the
+          <a href="privacy.html">privacy page</a>, and the same text is in the
+          app under Profile → Privacy.
+        </p>
+      </section>
+
+      <!--
+        ⚠ There was a "Write to the developer" section here, a Web3Forms contact
+        form of the kind Vittelio's support page uses. Cut 2026-08-08 (founder):
+        ship what the store asks for and nothing else. It was also the second of
+        the two placeholders blocking publication — the form posted to a
+        REPLACE-WITH-… access key and would have failed silently for every user
+        who wrote through it, which is worse than no form at all.
+
+        What that leaves is a support page with answers and no way to reach a
+        human, and that is the one thing to watch. Apple asks that a Support URL
+        carry support information, which these answers are; a reviewer looking
+        for a contact route and finding none is the risk being accepted here.
+        The fix is ten minutes if it ever comes up: a free key from
+        web3forms.com (a NEW one — two apps on one endpoint means mail arriving
+        with no way to tell which app it is about) and the form out of git.
+
+        Whatever comes back, it comes back HERE. Don't grow it into an in-app
+        feedback sheet the way Vittelio's did — that would be a third carve-out
+        of rule 1, and a much harder one to argue, since this app's whole claim
+        is that nothing you type about food leaves the phone. A form on the
+        website is the website transmitting; the scoring and vision paths stay
+        untouched either way.
+      -->
+      <!--
+        ⚠ This section cannot tell people to use "the support link on the App
+        Store listing" — that link IS this page, and the sentence is a loop. It
+        was written that way for a minute and caught before it shipped. The
+        listing's Support URL resolves here, so with the form gone the only
+        honest routes are Apple's own, and refunds and billing are genuinely
+        Apple's rather than ours.
+      -->
+      <section>
+        <h2>Refunds and billing</h2>
+        <p>
+          Purchases are handled entirely by Apple, so anything to do with a
+          charge, a refund or a receipt goes to them rather than to us:
+          <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>,
+          signed in with the Apple ID that made the purchase.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p><a href="index.html">Adherence</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+      <p class="colophon">© 2026 Adherence</p>
+    </footer>
+  </div>
+</body>
+</html>

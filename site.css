@@ -1,0 +1,180 @@
+/*
+  The app's own tokens, on a web page. Every value here is copied from
+  app/src/theme/index.js rather than eyeballed — the site is the app's second
+  surface, not a marketing skin over it, and the whole design argument (six
+  colours, no cards, hierarchy from weight and spacing, a list is rules on the
+  ground) survives the trip intact.
+
+  Two departures, both deliberate:
+
+  · The site FOLLOWS the browser's appearance, where the app declares its own.
+    The app can declare because it owns its whole screen and Profile hands the
+    declaration back to the user; a web page has no such settings row, and a
+    white flash on a phone held in the dark is a worse failure than a page that
+    isn't drawn dark-first. Both halves are the palette's real pairs, so it is
+    the same app either way.
+
+  · Points become px 1:1 and the column is capped in rem. The app's 24pt gutter
+    is a phone constant; here the same figure has to hold on a 27" monitor, so
+    the type sizes are absolute (the app's rule — never scaled by device width)
+    and the MEASURE is what's bounded.
+*/
+
+:root {
+  /* PAIRS, dark half — theme/index.js */
+  --ground: #000000;
+  --ink:    #F5F5F7;
+  --dim:    #8E8E93;
+  --faint:  #48484A;
+  --rule:   #2A2A2C;
+  --accent: #2997FF;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    /* PAIRS, light half. Apple's counterparts, chosen to match the CONTRAST
+       rather than the position in the grey ramp — see the theme header. dim is
+       the one value with no counterpart, and it stays #8E8E93 by founder ruling. */
+    --ground: #FFFFFF;
+    --ink:    #1D1D1F;
+    --dim:    #8E8E93;
+    --faint:  #AEAEB2;
+    --rule:   #D1D1D6;
+    --accent: #007AFF;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  /* One family: SF. Same ruling as the app — there is no bundled face and no
+     mono. -apple-system gets SF on Apple platforms and the local UI font
+     everywhere else, which is the right answer for a page whose entire audience
+     arrives from an App Store listing. */
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* GUTTER = 24. The max-width is the one value with no counterpart in the app:
+   a phone column is 327pt wide and a desktop window is not, so the measure is
+   bounded here instead of the gutter growing. */
+.wrap {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 0 24px 96px;
+}
+
+/* ── Type, by role ────────────────────────────────────────────────────────── */
+
+/* TEXT.label — the tracked caps that set context at the top of a screen. */
+.eyebrow {
+  margin: 48px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.eyebrow a { color: var(--dim); text-decoration: none; }
+.eyebrow a:hover { color: var(--ink); }
+
+/* TEXT.masthead, and the app's two-line shape: the name in ink, then what it is
+   in dim under it. The <span> is the second line, not a subtitle element — same
+   object, one step back. */
+h1 {
+  margin: 24px 0 0;
+  font-size: 40px;
+  line-height: 42px;
+  font-weight: 700;
+  letter-spacing: -0.040em;
+}
+h1 span {
+  display: block;
+  color: var(--dim);
+}
+
+/* TEXT.meta — the timestamp voice. */
+.updated {
+  margin: 20px 0 0;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: -0.010em;
+  color: var(--dim);
+}
+
+/* TEXT.row — the app's one convention for prose: ONE opening sentence a step up
+   at 19, every paragraph under it at body/23. A reader meeting it on five
+   screens knows the 19px line is the sentence to read if they read nothing
+   else. */
+.lead {
+  margin: 32px 0 0;
+  font-size: 19px;
+  line-height: 26px;
+  letter-spacing: -0.024em;
+  color: var(--ink);
+}
+
+/* TEXT.micro over a rule. The rule belongs UNDER the heading, not over it:
+   over it, a line closes the section above and orphans the heading below. Same
+   shape LegalScreen and ScoringScreen use. */
+h2 {
+  margin: 40px 0 0;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.100em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* TEXT.body at the row role's line-height ratio — body has none of its own in
+   the app because it was drawn for a single line. Ink, not dim: on a page that
+   is prose from the masthead down there is nothing to be subordinate TO, and
+   dim body text makes the whole screen read as a footnote (ScoringScreen learnt
+   this on 2026-08-08). */
+p, li {
+  margin: 14px 0 0;
+  font-size: 17px;
+  line-height: 23px;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+}
+
+ul { margin: 14px 0 0; padding-left: 20px; }
+li { margin-top: 8px; }
+li::marker { color: var(--faint); }
+
+a { color: var(--accent); }
+
+/* ── Footer ───────────────────────────────────────────────────────────────── */
+
+footer {
+  margin-top: 64px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+footer p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: -0.010em;
+  color: var(--dim);
+}
+footer a { color: var(--dim); text-decoration: none; }
+footer a:hover { color: var(--ink); }
+.colophon { margin-top: 8px; color: var(--faint); }
+
+/* ⚠ There were ~40 lines of form styling here — label, textarea, email input,
+   submit button — for the contact form support.html carried until 2026-08-08.
+   The form went (ship what the store asks for and nothing else), so the rules
+   went with it rather than sitting dead in a four-file site. They are in git,
+   and their argument with them: a filled field is the one thing this design
+   otherwise has none of, and it was allowed only because a page that takes a
+   message has to show where the words go — a bare underline on a black ground
+   reads as broken layout in a browser the way it never does on a phone. If the
+   form comes back, that argument comes back with it. */

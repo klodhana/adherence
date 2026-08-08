@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!--
+  A hub, not a landing page, and not a marketing site.
+
+  App Store Connect asks for exactly two URLs — a Privacy Policy URL and a
+  Support URL — and this page is neither of them. It exists only so that the
+  site's root resolves: privacy.html and support.html both carry an "Adherence"
+  link back here, and a root that 404s reads as a half-published site to anyone
+  who trims the path, a reviewer included.
+
+  ⚠ It held a paragraph of product copy and an App Store download link for a few
+  hours on 2026-08-08, both cut (founder) on the same instruction that removed
+  the contact form: ship what the store asks for and nothing else. The download
+  link was a `href="#"` placeholder waiting on an Apple ID the listing did not
+  have yet, so it was also the thing blocking publication. Neither is a loss —
+  every claim on a marketing page is a claim to keep true, and this app's claims
+  are already maintained in three places. If a real site is wanted later it is a
+  decision with its own argument (Vittelio's is fifteen pages and exists to
+  chase search traffic), not a drift back from this one.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adherence</title>
+<meta name="description" content="Privacy, terms and support for Adherence, an iPhone app for scoring a week of meals against published dietary patterns.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">iPhone</p>
+      <h1>Adherence<span>Dietary patterns</span></h1>
+    </header>
+
+    <main>
+      <p class="lead">
+        An iPhone app for scoring a week of meals against published dietary
+        patterns. Everything it records stays on your phone.
+      </p>
+
+      <section>
+        <h2>Pages</h2>
+        <ul>
+          <li><a href="privacy.html">Privacy</a> — what the app stores, and what it doesn’t</li>
+          <li><a href="terms.html">Terms</a> — the agreement</li>
+          <li><a href="support.html">Support</a> — common questions</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="support.html">Support</a></p>
+      <p class="colophon">© 2026 Adherence</p>
+    </footer>
+  </div>
+</body>
+</html>
