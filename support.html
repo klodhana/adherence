@@ -129,36 +129,70 @@
       </section>
 
       <!--
-        ⚠ There was a "Write to the developer" section here, a Web3Forms contact
-        form of the kind Vittelio's support page uses. Cut 2026-08-08 (founder):
-        ship what the store asks for and nothing else. It was also the second of
-        the two placeholders blocking publication — the form posted to a
-        REPLACE-WITH-… access key and would have failed silently for every user
-        who wrote through it, which is worse than no form at all.
+        Cut 2026-08-08 (ship what the store asks for and nothing else) and back
+        the same day, and the round trip is the argument: what the removal
+        actually left was a DEAD END. legal.js's two Contact sections send
+        questions to "the support link on the app's App Store listing"; that
+        link is this page; and with the form gone the chain terminated at
+        nothing. The App Store publishes no contact channel of its own — its
+        "App Support" button opens this URL — so there was no route left
+        anywhere, which is a different thing from the accepted risk that was
+        written down (a reviewer finding no contact route). It also left the
+        privacy policy invoking GDPR while offering nowhere for a data-subject
+        request to arrive.
 
-        What that leaves is a support page with answers and no way to reach a
-        human, and that is the one thing to watch. Apple asks that a Support URL
-        carry support information, which these answers are; a reviewer looking
-        for a contact route and finding none is the risk being accepted here.
-        The fix is ten minutes if it ever comes up: a free key from
-        web3forms.com (a NEW one — two apps on one endpoint means mail arriving
-        with no way to tell which app it is about) and the form out of git.
+        ⚠ The key below is VITTELIO'S, deliberately, overriding the warning
+        this file used to carry against sharing one endpoint. That warning's
+        reason was that mail would arrive "with no way to tell which app it is
+        about" — which the subject and from_name fields answer, and they are
+        real values here rather than the placeholders they were when it was
+        written. What IS shared is the free tier's monthly quota and the
+        destination inbox; neither is load-bearing at this volume. A separate
+        key remains free to create if either ever bites.
 
-        Whatever comes back, it comes back HERE. Don't grow it into an in-app
+        ⚠ The form keeps its action and method, and the script at the foot of
+        this file intercepts the submit. That order matters and is not
+        decoration: a plain POST sends the writer to api.web3forms.com's own
+        success page, which is a stranger's domain at the end of a support
+        request — tested 2026-08-08 and that is why the script exists. With JS
+        the confirmation lands under the button and the page never moves; with
+        JS broken or blocked the browser posts the form the old way and the
+        message still arrives. The one thing NOT to do is drop action/method
+        once the script works, which turns a graceful fallback into silence.
+
+        This is the WEBSITE transmitting, not the app: rule 1 is scoped to the
+        scoring and vision paths and is untouched. Don't grow it into an in-app
         feedback sheet the way Vittelio's did — that would be a third carve-out
         of rule 1, and a much harder one to argue, since this app's whole claim
-        is that nothing you type about food leaves the phone. A form on the
-        website is the website transmitting; the scoring and vision paths stay
-        untouched either way.
+        is that nothing you type about food leaves the phone.
       -->
-      <!--
-        ⚠ This section cannot tell people to use "the support link on the App
-        Store listing" — that link IS this page, and the sentence is a loop. It
-        was written that way for a minute and caught before it shipped. The
-        listing's Support URL resolves here, so with the form gone the only
-        honest routes are Apple's own, and refunds and billing are genuinely
-        Apple's rather than ours.
-      -->
+      <section>
+        <h2>Write to the developer</h2>
+        <p>
+          One person reads these. There is no account behind this form and no
+          name is required; leave an email only if you want a reply.
+        </p>
+
+        <form id="contact" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="4dda74c1-c8f7-434e-a324-f612299dcbff">
+          <input type="hidden" name="subject" value="Adherence support">
+          <input type="hidden" name="from_name" value="Adherence support form">
+          <!-- Web3Forms' own spam trap: a field a human never sees and a bot
+               fills in. Hidden with the attribute rather than with CSS so it
+               survives a stylesheet that fails to load. -->
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+          <label for="message">Your message</label>
+          <textarea id="message" name="message" required placeholder="What happened, and on which screen?"></textarea>
+
+          <label for="email">Email (optional)</label>
+          <input id="email" type="email" name="email" placeholder="Only if you want a reply">
+
+          <button type="submit">Send</button>
+          <p class="formstatus" id="formstatus" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
       <section>
         <h2>Refunds and billing</h2>
         <p>
@@ -175,5 +209,56 @@
       <p class="colophon">© 2026 Adherence</p>
     </footer>
   </div>
+
+  <!--
+    The site's only script, and it exists for one reason: a plain POST hands the
+    writer to api.web3forms.com's success page, and ending a support request on
+    a stranger's domain reads as the message having gone somewhere else. Written
+    as an enhancement rather than as the mechanism — the form's action and
+    method still stand, so a browser that never runs this posts the old way and
+    the message arrives regardless.
+
+    ⚠ The failure branch does NOT say "try again later" and then swallow the
+    text. Whatever went wrong, the words are still in the textarea and the only
+    honest thing to tell someone is that they were not sent.
+  -->
+  <script>
+    (function () {
+      var form = document.getElementById('contact');
+      var status = document.getElementById('formstatus');
+      var button = form.querySelector('button[type="submit"]');
+      var label = button.textContent;
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        button.disabled = true;
+        button.textContent = 'Sending…';
+        status.textContent = '';
+        status.className = 'formstatus';
+
+        fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        })
+          .then(function (response) { return response.json(); })
+          .then(function (result) {
+            if (!result.success) throw new Error(result.message || 'failed');
+            form.reset();
+            button.remove();
+            status.className = 'formstatus sent';
+            status.textContent = 'Sent. If you left an email, a reply comes to it.';
+          })
+          .catch(function () {
+            button.disabled = false;
+            button.textContent = label;
+            status.className = 'formstatus';
+            status.textContent =
+              'That did not send — your message is still here. Try again, or ' +
+              'check the connection and reload.';
+          });
+      });
+    })();
+  </script>
 </body>
 </html>

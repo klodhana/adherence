@@ -169,12 +169,78 @@ footer a { color: var(--dim); text-decoration: none; }
 footer a:hover { color: var(--ink); }
 .colophon { margin-top: 8px; color: var(--faint); }
 
-/* ⚠ There were ~40 lines of form styling here — label, textarea, email input,
-   submit button — for the contact form support.html carried until 2026-08-08.
-   The form went (ship what the store asks for and nothing else), so the rules
-   went with it rather than sitting dead in a four-file site. They are in git,
-   and their argument with them: a filled field is the one thing this design
-   otherwise has none of, and it was allowed only because a page that takes a
-   message has to show where the words go — a bare underline on a black ground
-   reads as broken layout in a browser the way it never does on a phone. If the
-   form comes back, that argument comes back with it. */
+/* ── The support form ─────────────────────────────────────────────────────── */
+/*
+  The one place this site has a filled field, which the APP deliberately has
+  none of ("no cards, no filled fields, no segmented controls"). A page that
+  posts a message has to show where the words go, and a bare underline on a
+  black ground reads as a broken layout in a browser the way it never does on a
+  phone. Kept as quiet as it can be: the app's own rule colour for the border,
+  the ground itself for the fill.
+
+  ⚠ These rules were deleted on 2026-08-08 with the form and restored the same
+  day with it — the argument above is the one that justified them the first
+  time and it did not change. What changed is the reason the form exists: not
+  "a page that takes a message" as a nicety, but that removing it left the
+  privacy policy's Contact section pointing at the App Store's support link,
+  which resolves to this site, which offered no way to reach anyone. See
+  support.html.
+*/
+label {
+  display: block;
+  margin: 24px 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.100em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+textarea, input[type="email"] {
+  width: 100%;
+  padding: 12px;
+  background: var(--ground);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 17px;
+  line-height: 23px;
+  letter-spacing: -0.022em;
+}
+textarea { min-height: 9rem; resize: vertical; }
+textarea:focus, input[type="email"]:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+button {
+  margin-top: 20px;
+  padding: 14px 24px;
+  background: var(--accent);
+  color: #FFFFFF;
+  border: 0;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  cursor: pointer;
+}
+button:hover { opacity: 0.9; }
+
+/* What the script writes under the button. TEXT.meta, the timestamp voice —
+   the same size and colour the "Last updated" line uses, because this is the
+   same kind of sentence: the page reporting on itself rather than addressing
+   the reader. ⚠ No green and no red. The palette has six colours and neither
+   is among them, and the app's whole argument is that hierarchy comes from
+   weight and spacing — so success is the message stepping up to ink while the
+   Send button leaves, and failure is the button still sitting there under it.
+   The state is the layout, not a hue. */
+.formstatus {
+  margin: 16px 0 0;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: -0.010em;
+  color: var(--dim);
+}
+.formstatus:empty { display: none; }
+.formstatus.sent { color: var(--ink); }
