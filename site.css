@@ -137,7 +137,7 @@ h2 {
    is prose from the masthead down there is nothing to be subordinate TO, and
    dim body text makes the whole screen read as a footnote (ScoringScreen learnt
    this on 2026-08-08). */
-p, li {
+p {
   margin: 14px 0 0;
   font-size: 17px;
   line-height: 23px;
@@ -145,11 +145,81 @@ p, li {
   color: var(--ink);
 }
 
-ul { margin: 14px 0 0; padding-left: 20px; }
-li { margin-top: 8px; }
-li::marker { color: var(--faint); }
+/* ⚠ There are no `ul` rules and that is the decision, not an omission. This
+   selector carried `li` and a faint ::marker until 2026-08-10, for index.html's
+   Pages list — the site's only bulleted list, and the only place it was written
+   in the browser's grammar instead of the app's. The app has no bullet
+   anywhere: a list is rows and rules (see `.rows` below). Reaching for `<ul>`
+   here means the same thing wants drawing again, and it should be drawn the
+   way the app draws it. */
 
 a { color: var(--accent); }
+
+/* ── A list is rules on the ground ────────────────────────────────────────── */
+/*
+  index.html's Pages list, ported from the app rather than styled here: a list
+  in this design has no bullets, no card and no fill — it is rows separated by
+  1pt rules, and a row is a name with a dim line under it. ⚠ The rule is a
+  BORDER here and a <View> in the app, and that difference is not a drift: the
+  app's rule is a View because a DynamicColorIOS border flattens to whichever
+  appearance was current when it was set (see the theme header). CSS custom
+  properties re-resolve on the media query, so a border is safe on the web and
+  is the simpler thing.
+
+  Three roles, all the app's own values. The name is TEXT.row/19 in ink; the
+  line under it is TEXT.meta/13 in faint at marginTop 5 — ConfirmScreen's
+  candidate rows exactly, where a dish name carries its ingredients underneath
+  so two lookalikes can be told apart. The 14px a side is ROW_PAD, the one row
+  padding the whole app uses.
+
+  The → is Profile's ruling, not decoration: an arrow in a list of rows means
+  the row is a PAGE, and it is faint rather than ink because it has to lose to
+  the name it belongs to. It is also what tells a mouse this is a link, since
+  the name stays ink — the web's blue would put the loudest colour on the page
+  on four rows that are simply the site's contents.
+
+  ⚠ The arrow belongs to the ROW, not to the name, so it hangs off the anchor
+  and the anchor is the flex container. It was inside `.rowname` first and sat
+  on the name's baseline with the dim line hanging below it, which reads as an
+  arrow pointing at the title rather than at the row — Profile's rows are one
+  line, so nothing there had settled where it goes on two. Centred against both
+  lines: what a press opens is the whole row.
+*/
+.rows { margin-top: 0; }
+.rows a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  text-decoration: none;
+}
+.rows a::after {
+  content: '→';
+  flex: none;
+  /* The name's own size, so the two read as one row — the same relation
+     Profile's larrow keeps (19 against a 19pt name). */
+  font-size: 19px;
+  line-height: 26px;
+  color: var(--faint);
+}
+.rowtext { flex: 1; min-width: 0; }
+.rowname {
+  display: block;
+  font-size: 19px;
+  line-height: 26px;
+  letter-spacing: -0.024em;
+}
+.rowmeta {
+  display: block;
+  margin-top: 5px;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: -0.010em;
+  color: var(--faint);
+}
+.rows a:hover .rowname { color: var(--accent); }
 
 /* ── Footer ───────────────────────────────────────────────────────────────── */
 
@@ -168,6 +238,24 @@ footer p {
 footer a { color: var(--dim); text-decoration: none; }
 footer a:hover { color: var(--ink); }
 .colophon { margin-top: 8px; color: var(--faint); }
+/* index.html has no link row — its four links are the page itself — so the
+   copyright is the whole footer and the 8 above it was air between two lines
+   that no longer both exist. */
+footer .colophon:only-child { margin-top: 0; }
+
+/* A footer with nothing in it but the copyright takes no rule (`class="bare"`,
+   index.html, 2026-08-10). The rule under a footer's link row is what separates
+   the page from the way out of it; with the links gone it was separating the
+   page from a single dim line, and index's list already ends in a rule of its
+   own four rows up — two closing rules on one short page, the second closing
+   nothing. The 64 above it stays: that space is what makes the line a footer
+   now, where the rule used to. ⚠ A class rather than :has(), which is not
+   universal — a footer that silently keeps its rule in an older Safari is the
+   fix half-failing where nobody would look. */
+footer.bare {
+  padding-top: 0;
+  border-top: 0;
+}
 
 /* ── The support form ─────────────────────────────────────────────────────── */
 /*

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<!--
+  The fourth authored page, added 2026-08-10 (founder). Apple asks for two URLs
+  and this is not one of them — the justification is the same one that put the
+  contact form back on support.html: the site is where a reader arrives from the
+  listing, and the listing's description has room for what the app IS and none
+  for what using it looks like. support.html answers questions a user already
+  has; this answers the one they have before they buy, which support.html was
+  quietly absorbing (its trial and Logs sections were the only place the flow
+  was written down at all).
+
+  ⚠ This is not a marketing page and must not drift into one. It describes the
+  screens in the order a user meets them and makes no claim about outcomes —
+  the same rule the listing copy follows: a week is MEASURED AGAINST a pattern,
+  never improved by one. Never pair a condition with a benefit verb here.
+
+  ⚠ Every paragraph is a claim about the code, in the shape support.html's
+  header uses. Verified when written (2026-08-10):
+    · the app opens on the camera (Profile → Opens to → Camera, the default)
+    · Confirm shows five candidates, `More dishes` appends five more, and
+      `Not found? Add yours` opens the describe sheet — ConfirmScreen TOP_K/DEEP_K
+    · a photo whose CENTRE is not food is gated before ranking and Confirm opens
+      on "What is it? In your words." (nothingRecognized)
+    · four portion steps, Normal the default — PORTIONS in PlateLogContext
+    · Recorded prints what the plate MOVED (+2 / −1 components), never a score
+    · Home prints "N of 7 days scored" and a figure per pattern on the
+      instrument's own scale, or rescaled 0–10 from Profile → Scores
+    · a diet row on Home opens that rubric's components with the rule each was
+      scored against
+    · Logs rows open the same receipt; swipe → Remove is the only deletion
+    · Profile → Dietary patterns switches a rubric off Home entirely
+  If any of that changes, this file is part of the change.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use it — Adherence</title>
+<meta name="description" content="Using Adherence for iPhone — photograph a plate, confirm the dish, and read the week against MIND, DASH, Mediterranean and HEI-2020.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow"><a href="index.html">Adherence</a></p>
+      <h1>How to use it<span>Plate to week</span></h1>
+    </header>
+
+    <main>
+      <p class="lead">
+        One loop, repeated: photograph a plate, confirm what it is, and the
+        week’s figures move. Everything below happens on the phone, and nothing
+        is recorded until you say so.
+      </p>
+
+      <section>
+        <h2>1 · Photograph the plate</h2>
+        <p>
+          The app opens on the camera, pointed at the food rather than at a
+          menu. Frame the plate in the middle and take the shot. Recognition
+          runs on the device — the photo is not uploaded, and it is not added to
+          your log either; it exists only until you have finished with it.
+        </p>
+        <p>
+          If the middle of the frame isn’t food, the app says so rather than
+          guessing, and takes you straight to describing the dish yourself.
+        </p>
+      </section>
+
+      <section>
+        <h2>2 · Confirm what it is</h2>
+        <p>
+          Five dishes are proposed, each with its main ingredients underneath so
+          two lookalikes can be told apart. Tap the one that matches.
+          <em>More dishes</em> adds five more below the first five, and
+          <em>Not found? Add yours</em> lets you name the dish and type its
+          ingredients — it is then scored from your words and nothing else.
+        </p>
+        <p>
+          Then the portion: Small, Normal, Large or Double. Four coarse steps,
+          not grams, because a photograph cannot recover grams and the app will
+          not pretend otherwise.
+        </p>
+        <p>
+          Recognition proposes; you decide. Nothing reaches your log until you
+          confirm it.
+        </p>
+      </section>
+
+      <section>
+        <h2>3 · Read what the plate moved</h2>
+        <p>
+          The receipt that follows is not a score for the meal — no single plate
+          has one. It lists what the plate moved in each pattern you have on:
+          the components it fed, and the ones it counted against. A stir-fry
+          might read <em>+2</em> against one rubric and <em>+1&nbsp;−1</em>
+          against another. A tap on that line opens a page explaining what those
+          figures are counting.
+        </p>
+      </section>
+
+      <section>
+        <h2>4 · The week is the score</h2>
+        <p>
+          Home carries the figure that matters: your last seven days, weighed
+          against each pattern, with how many of those days you logged printed
+          under it. The window rolls — a plate ages out on the day it was
+          logged — so the score is re-derived every time you look at it rather
+          than stored.
+        </p>
+        <p>
+          Each pattern prints on its own published scale by default; Profile →
+          Scores rescales all four to 0–10 if you would rather compare them at a
+          glance. <em>How this is scored</em> at the foot of Home explains the
+          arithmetic, including why a partly logged day pulls the week down.
+        </p>
+      </section>
+
+      <section>
+        <h2>5 · Ask a score why</h2>
+        <p>
+          Tap any of the four rows and you get that rubric’s components, each
+          with the rule it was scored against and where your week landed against
+          it. Nothing is a bare number: if a figure is low, the line that made it
+          low is on the same screen. Where a measurement was never taken, the
+          rubric says so and leaves the plate out rather than scoring you on a
+          number nobody has.
+        </p>
+      </section>
+
+      <section>
+        <h2>Four patterns, and why they disagree</h2>
+        <p>
+          MIND, DASH, Mediterranean and HEI-2020 are published instruments, each
+          with its own definition of a good week. A week that does well on one
+          and poorly on another is telling you something a single number cannot.
+          Profile → Dietary patterns switches any of them off, and off means
+          gone from Home rather than greyed out.
+        </p>
+      </section>
+
+      <section>
+        <h2>Fixing and keeping the log</h2>
+        <p>
+          Logs holds every plate by day, and tapping one reopens its receipt.
+          Logged the wrong dish? Swipe the row and Remove — one plate at a time,
+          which is how the mistake is usually made.
+        </p>
+        <p>
+          Profile → Your log → Backup writes the whole log and your settings to
+          a file you can keep in Files or iCloud Drive and read back on another
+          phone. There is no account, so there is nothing to lock you out — and
+          nothing that copies itself to a new phone on its own.
+        </p>
+      </section>
+
+      <section>
+        <h2>The first seven days</h2>
+        <p>
+          The trial is seven days and it starts when you log your first plate,
+          not when you install — the camera, the dish list, describing your own
+          and the receipt all work before the clock starts. After that it is a
+          single purchase. No subscription, nothing renews.
+        </p>
+        <p>
+          More detail, and a way to reach the developer, is on the
+          <a href="support.html">support page</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p><a href="index.html">Adherence</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="support.html">Support</a></p>
+      <p class="colophon">© 2026 Adherence</p>
+    </footer>
+  </div>
+</body>
+</html>
